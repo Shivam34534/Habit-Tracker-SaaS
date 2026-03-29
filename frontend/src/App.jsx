@@ -11,7 +11,7 @@ function App() {
   const { user } = useSelector((state) => state.auth);
 
   return (
-    <Router>
+    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <div className="bg-gray-50 min-h-screen">
         <Navbar />
         <Routes>
