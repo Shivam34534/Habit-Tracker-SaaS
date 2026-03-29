@@ -1,14 +1,29 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import Subscription from './pages/Subscription';
+import { useSelector } from 'react-redux';
 
-const App = () => {
+function App() {
+  const { user } = useSelector((state) => state.auth);
+
   return (
-    <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center">
-      <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-        Habit Tracker SaaS
-      </h1>
-      <p className="mt-4 text-gray-400">Your journey to excellence starts here.</p>
-    </div>
+    <Router>
+      <div className="bg-gray-50 min-h-screen">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Navigate to={user ? "/dashboard" : "/login"} />} />
+          <Route path="/login" element={!user ? <Login /> : <Navigate to="/dashboard" />} />
+          <Route path="/register" element={!user ? <Register /> : <Navigate to="/dashboard" />} />
+          <Route path="/dashboard" element={user ? <Dashboard /> : <Navigate to="/login" />} />
+          <Route path="/subscription" element={user ? <Subscription /> : <Navigate to="/login" />} />
+        </Routes>
+      </div>
+    </Router>
   );
-};
+}
 
 export default App;

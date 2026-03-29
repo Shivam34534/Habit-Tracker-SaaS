@@ -18,8 +18,11 @@ app.get('/', (req, res) => {
   res.json({ message: "Welcome to the Habit Tracker SaaS API" });
 });
 
-// Import and use routes (to be added later)
-// import userRoutes from './routes/userRoutes.js';
-// app.use('/api/users', userRoutes);
+// Import and use routes
+import authRoutes from './routes/authRoutes.js';
+import habitRoutes from './routes/habitRoutes.js';
+
+app.use('/api/auth', authRoutes);
+app.use('/api/habits', habitRoutes);
 
 export default app;
